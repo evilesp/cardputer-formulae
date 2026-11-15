@@ -200,11 +200,11 @@ htmldom|1.0.0.0|HTML parser and DOM driver|Driver/htmldom.lua
 htmlcss|1.0.0.0|CSS parser and cascade driver|Driver/htmlcss.lua
 htmllayout|1.0.0.0|HTML layout driver|needs:htmldom htmlcss|Driver/htmllayout.lua
 htmlpaint|1.0.0.0|HTML painting driver|needs:htmldom htmlcss|Driver/htmlpaint.lua
-htmljs|1.0.0.0|HTML and JavaScript page engine|needs:htmldom htmlcss htmllayout htmlpaint jslang jsrt relang|Driver/htmljs.lua
-htmlapp|1.0.0.0|HTML player application driver|needs:htmljs fonts|Driver/htmlapp.lua
-html|1.0.0.0|a small HTML/CSS/JavaScript player for local apps and simple pages: html FILE.html or URL (tap or Tab+Enter on links, Backspace back, Ctrl+O console, Ctrl+Q quit), html --dump FILE, html --console FILE|needs:htmlapp|Formula/html.lua
-htmlplay|1.0.0.0|HTML player alternative command|needs:htmlapp|Formula/htmlplay.lua
-webplay|1.0.0.0|HTML player alternative command|needs:htmlapp|Formula/webplay.lua
+htmljs|1.0.0.1|HTML and JavaScript page engine|needs:htmldom htmlcss htmllayout htmlpaint jslang jsrt relang|Driver/htmljs.lua
+htmlapp|1.0.0.1|HTML player application driver|needs:htmljs fonts|Driver/htmlapp.lua
+html|1.0.0.1|a small HTML/CSS/JavaScript player for local apps and simple pages: html FILE.html or URL (tap or Tab+Enter on links, Backspace back, Ctrl+O console, Ctrl+Q quit), html --dump FILE, html --console FILE|needs:htmlapp|Formula/html.lua
+htmlplay|1.0.0.1|HTML player alternative command|needs:htmlapp|Formula/htmlplay.lua
+webplay|1.0.0.1|HTML player alternative command|needs:htmlapp|Formula/webplay.lua
 jslang|1.0.0.3|JavaScript: the translator to Lua, a driver of the program node|Driver/jslang.lua
 jsrt|1.0.0.4|JavaScript: the run-time, a driver of the program node|Driver/jsrt.lua
 node|1.0.0.3|JavaScript (Node.js style) for this device: node FILE.js, node -e CODE, or a prompt; classes, async/await, promises, Map, Set, JSON, regular expressions (needs firmware v0.1.14)|needs:jslang jsrt relang|Formula/node.lua
@@ -237,3 +237,5 @@ pylib|1.0.0.1|Python: the library of Python written in Python, a driver of pytho
 git|1.0.0.2|git: local repositories (init, add, commit, branch, switch, merge, diff, log, tag, stash, rm, mv, restore, reset, config, remote) and clone/pull of public GitHub repositories (no push)|Formula/git.lua
 vim|1.0.0.0|modal text editor in the style of Vim: normal, insert, visual and : modes, operators, counts, undo, dot, search, :s (as vim and nvim; firmware vi stays)|Formula/vim.lua
 nvim|1.0.0.0|Neovim name for the vim package (same editor)|Formula/vim.lua
+upy|1.0.0.0|MicroPython on the device: a Lua driver with machine (Pin, PWM, ADC, I2C, SPI, UART, Timer, RTC), utime, network, ujson, urequests, usocket, ubinascii, uhashlib, ustruct, uos; use driver.load("upy") to run converted MicroPython projects|Driver/upy.lua
+arduino|1.0.0.0|Arduino on the device: a Lua driver with pinMode, digitalWrite, analogRead, millis, delay, Serial, Wire, SPI, WiFi, attachInterrupt, tone and run(setup, loop); use driver.load("arduino") to run converted sketches|Driver/arduino.lua

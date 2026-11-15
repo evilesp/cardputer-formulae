@@ -21,6 +21,18 @@ local L = need("htmllayout")
 local P = need("htmlpaint")
 local J = need("jslang")
 local R = need("jsrt")
+-- an old jsrt (installed before the player, for the node package) has no R.header: update the JavaScript drivers from the tap
+-- once and load them again, so "html" works without a manual "pacman -Syu"
+if not R.header and brew and brew.install then
+  print("html: the JavaScript driver is old, updating it from the tap...")
+  pcall(brew.update)
+  for _, n in ipairs({ "jsrt", "jslang", "relang" }) do pcall(brew.install, n) end
+  local reg = rawget(_G, "HTML_DRIVERS")
+  for _, n in ipairs({ "jsrt", "jslang", "relang" }) do reg[n] = nil end
+  J = need("jslang")
+  R = need("jsrt")
+end
+if not R.header then error("the JavaScript driver is too old: run: sudo pacman -Syu   (then: html again)", 0) end
 local G = R.globals
 local null = R.null
 local floor, max, min = math.floor, math.max, math.min
